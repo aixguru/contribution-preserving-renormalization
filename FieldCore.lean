@@ -36,7 +36,7 @@ seminorm and scaling estimates are not yet proved. -/
 
 @[expose] public section
 
-namespace Wells.ContributionField
+namespace Wells.ContributionField.Internal
 
 open scoped BigOperators
 
@@ -8007,4 +8007,4 @@ theorem physical_intersections_regular_separation (P Q : Finset (Fin n × Fin n)
 
 end V12Separation
 
-end Wells.ContributionField
+end Wells.ContributionField.Internal

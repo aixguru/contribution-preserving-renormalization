@@ -35,3 +35,9 @@ jobs:
           python3 scripts/audit_axioms.py axiom-audit.log
       - name: Check challenge statements elaborate separately
         run: lake build Challenge
+      - name: Independently check the solution export with the pinned kernel
+        run: |
+          set -euo pipefail
+          mapfile -t TARGETS < scripts/export-targets.txt
+          lake env leanexport Solution -- "${TARGETS[@]}" > Solution.export
+          leanchecker --silent --from-export Solution.export
