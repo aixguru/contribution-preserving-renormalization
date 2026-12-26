@@ -3,7 +3,7 @@
   "archived_v20_run_id": 51880431232,
   "archived_v20_run_result": "success",
   "original_solution_sha256": "82e536358ba4d5d0762f1bb307bde5ba4a95e6fe3f7c4e57e7a97f45fb80fbde",
-  "source_split_byte_reconstruction": true,
+  "source_split_byte_reconstruction": false,
   "original_declarations_preserved": 834,
   "selected_theorem_names": [
     "Wells.ContributionField.phase_coordinate_bijective",
@@ -22,5 +22,6 @@
   ],
   "fresh_build_status": "pending",
   "comparator_status": "pending",
-  "license_status": "Author selected Creative Commons NonCommercial; CC-BY-NC-4.0"
+  "license_status": "Author selected Creative Commons NonCommercial; CC-BY-NC-4.0",
+  "source_relocation": "All original V20 declarations retained in the Internal namespace, with the previously documented explicit projection for the relative response; public Solution independently reproduces the Challenge declarations and applies the original proofs."
 }

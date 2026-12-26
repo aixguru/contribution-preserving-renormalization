@@ -15,3 +15,6 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "FieldCore"
+
+[[lean_lib]]
+name = "ProofLibrary"
