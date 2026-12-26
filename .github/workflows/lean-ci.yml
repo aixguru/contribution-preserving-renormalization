@@ -1,7 +1,7 @@
 name: Candidate — exact pinned Comparator match
 on:
   push:
-    branches: [palomar-export-audit]
+    branches: [palomar-export-reordered]
   workflow_dispatch:
 permissions:
   contents: read
