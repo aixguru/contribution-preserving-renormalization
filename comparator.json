@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Wells.ContributionField.phase_coordinate_bijective",
+    "Wells.ContributionField.forest_renormalized_bounded_ball",
+    "Wells.ContributionField.phase_compact_vertex_bound",
+    "Wells.ContributionField.spectator_counterexample_exists",
+    "Wells.ContributionField.pe_ledger_reconstruct",
+    "Wells.ContributionField.pe_actual_response_integral"
+  ],
+  "definition_names": [
+    "Wells.ContributionField.forestChartPrescription",
+    "Wells.ContributionField.correctedChartIntegral",
+    "Wells.ContributionField.combinedFactorizationDefect",
+    "Wells.ContributionField.peGraphResponse",
+    "Wells.ContributionField.peLedgerShare"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

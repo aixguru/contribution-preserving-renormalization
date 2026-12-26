@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Contribution-Preserving Renormalization of Scalar Fields: Distribution Extensions and Relative Corrections'
+  description: For an explicit labeled non-loop Euclidean scalar graph prescription, we formalize a continuous distribution
+    extension on bounded configuration balls, a concrete disconnected-graph counterexample to universal factorization
+    across two threshold ratios, and the exact integrable relative Taylor-cut correction between prescriptions.
+    Signed contribution entries are reconstructed from their retained gross and normalized shares. These statements
+    apply to the specified chart construction; they do not establish a new universal renormalization theory.
+  authors:
+  - Royce Nathan Wells
+  license: CC-BY-NC-4.0
+  responsible_maintainers:
+  - Royce Nathan Wells
+classification:
+  arxiv:
+  - math-ph
+  - math.FA
+  msc2020:
+  - 81T15
+  - 46F10
+sources:
+- title: All-order local extension of massive scalar field contributions with retained phase histories
+  authors:
+  - Royce Nathan Wells
+  type: manuscript
+  location: 24 December 2026 V4, extended through V20; companion README gives selected statements
+  relationship: formalizes
+  note: The specific chart prescription and obstruction are presented by the V20 formal development; not a claim
+    of priority.
+- title: 'Microlocal Analysis and Interacting Quantum Field Theories: Renormalization on Physical Backgrounds'
+  authors:
+  - Romeo Brunetti
+  - Klaus Fredenhagen
+  type: article
+  id: arXiv:math-ph/9903028
+  relationship: background
+  note: Standard distribution extension on collision surfaces.
+- title: A BPHZ Theorem in Configuration Space
+  authors:
+  - Steffen Pottel
+  type: article
+  id: arXiv:1706.06762
+  relationship: background
+  note: Configuration-space Taylor subtraction and convergence.
+- title: Renormalization in Quantum Field Theory and the Riemann–Hilbert Problem I
+  authors:
+  - Alain Connes
+  - Dirk Kreimer
+  type: article
+  id: arXiv:hep-th/9912092
+  relationship: background
+  note: Prior graph and algebraic bookkeeping.
+related_formalizations: []
+status:
+  scope: Four principal results and two definitional helper lemmas are selected. Full V20 proof bodies retained.
+    The hypotheses in the Lean declarations include the concrete scalar graph construction, admissible ratios, cutoff
+    and support conditions as applicable. No full interacting-field or general causal result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT (versions unrecorded)
+    - GPT-6.2
+    framework: ChatGPT
+    tool_setup: AI-assisted Lean and Mathlib development; GitHub Actions; scoped Palomar repackaging.
+    cost:
+      wall_time: Untracked
+      spend_usd: Untracked
+      hardware: GitHub Actions Linux runners and ChatGPT workspace
+    prompting_notes: Preserve the original signed and labeled contributions; select existing V20 theorems without
+      extending the architecture.
+  spend_usd: Untracked
+  notes: Royce Nathan Wells supplied the contribution framework and directed the work. ChatGPT assisted with formalization
+    and exposition.
+fidelity:
+  divergences: Only the exact selected graphwise statements are advertised; no absolute scheme equality, separate
+    finiteness of divergent terms, interacting-subgraph factorization or nonperturbative field existence is claimed.
+    The negative result is about this specific threshold chart prescription. V21–V25 are not included.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI ChatGPT
+  notes: Archived V20 Lean CI and transitive axiom audit passed for 834 declarations. Repackaged module and Challenge
+    layout requires a fresh exact-commit build and Comparator review. No human peer review or priority determination.
+alignment:
+  namespace: Wells.ContributionField
+  statements:
+  - source: Supporting parent-coordinate bijection
+    lean: Wells.ContributionField.phase_coordinate_bijective
+    module: FieldCore
+    status: other
+    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+  - source: Bounded-region extension (README Result 1)
+    lean: Wells.ContributionField.forest_renormalized_bounded_ball
+    module: FieldCore
+    status: other
+    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+  - source: Supporting uniform bound for compact product tests
+    lean: Wells.ContributionField.phase_compact_vertex_bound
+    module: FieldCore
+    status: other
+    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+  - source: Concrete obstruction (README Result 2)
+    lean: Wells.ContributionField.spectator_counterexample_exists
+    module: Solution
+    status: other
+    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+  - source: Lossless finite ledger (README Result 4)
+    lean: Wells.ContributionField.pe_ledger_reconstruct
+    module: Solution
+    status: other
+    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+  - source: Relative correction (README Result 3)
+    lean: Wells.ContributionField.pe_actual_response_integral
+    module: Solution
+    status: other
+    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+acknowledgements: Thanks to Lean and Mathlib contributors. ChatGPT assisted with mathematical exposition and formalization.

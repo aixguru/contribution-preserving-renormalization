@@ -1,0 +1,14 @@
+module
+public import Solution
+
+#print axioms Wells.ContributionField.phase_coordinate_bijective
+#print axioms Wells.ContributionField.forest_renormalized_bounded_ball
+#print axioms Wells.ContributionField.phase_compact_vertex_bound
+#print axioms Wells.ContributionField.spectator_counterexample_exists
+#print axioms Wells.ContributionField.pe_ledger_reconstruct
+#print axioms Wells.ContributionField.pe_actual_response_integral
+#print axioms Wells.ContributionField.forestChartPrescription
+#print axioms Wells.ContributionField.correctedChartIntegral
+#print axioms Wells.ContributionField.combinedFactorizationDefect
+#print axioms Wells.ContributionField.peGraphResponse
+#print axioms Wells.ContributionField.peLedgerShare
