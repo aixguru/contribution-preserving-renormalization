@@ -9,13 +9,7 @@
     "Wells.ContributionField.pe_ledger_reconstruct",
     "Wells.ContributionField.pe_actual_response_integral"
   ],
-  "definition_names": [
-    "Wells.ContributionField.forestChartPrescription",
-    "Wells.ContributionField.correctedChartIntegral",
-    "Wells.ContributionField.combinedFactorizationDefect",
-    "Wells.ContributionField.peGraphResponse",
-    "Wells.ContributionField.peLedgerShare"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

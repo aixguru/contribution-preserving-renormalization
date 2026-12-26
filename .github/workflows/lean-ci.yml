@@ -1,4 +1,4 @@
-name: Exact Comparator export diagnosis
+name: Candidate — exact pinned Comparator match
 on:
   push:
     branches: [palomar-export-audit]
@@ -35,13 +35,13 @@ jobs:
       - name: Check challenge statements elaborate separately
         run: lake build Challenge
 
-      - name: Export the exact theorem and definition declarations
+      - name: Export pinned Comparator targets
         run: |
           set -euo pipefail
-          mapfile -t TARGETS < <(python3 -c 'import json; d=json.load(open("comparator.json")); print("\n".join(d["theorem_names"]+d["definition_names"]))')
+          mapfile -t TARGETS < scripts/export-targets.txt
           for MOD in Challenge Solution; do
             lake env leanexport "$MOD" -- "${TARGETS[@]}" > "$MOD.export"
             du -h "$MOD.export"
           done
-      - name: Compare complete exported types
-        run: python3 scripts/compare_exports.py Challenge.export Solution.export
+      - name: Run exact pinned Comparator statement and dependency check
+        run: lake env lean --run scripts/CheckExports.lean

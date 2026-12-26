@@ -25,6 +25,106 @@ open scoped ContDiff
 open Set MeasureTheory
 
 
+/-! Shared distribution/test constructors must precede unrelated coordinate
+lemmas so Lean assigns the same auxiliary proof names in the independent
+Challenge and Solution exports. No declaration body is changed. -/
+section PalomarStatementConstructors
+open Set Filter MeasureTheory TopologicalSpace Function WithSeminorms
+open scoped ContDiff Distributions Topology BigOperators
+variable {n m D : ℕ}
+
+abbrev FullTests (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+  TestFunction (⊤ : Opens E) ℝ ⊤
+
+abbrev FullDists (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+  FullTests E →L[ℝ] ℝ
+
+noncomputable def phaseLeft (n m D : ℕ) : PhaseConfig (n+m) D →L[ℝ] PhaseConfig n D :=
+  (show PhaseConfig (n+m) D →ₗ[ℝ] PhaseConfig n D from
+    {toFun := fun X d i => X d (Fin.castAdd m i)
+     map_add' := by intros; rfl
+     map_smul' := by intros; rfl}).toContinuousLinearMap
+
+noncomputable def phaseRight (n m D : ℕ) : PhaseConfig (n+m) D →L[ℝ] PhaseConfig m D :=
+  (show PhaseConfig (n+m) D →ₗ[ℝ] PhaseConfig m D from
+    {toFun := fun X d i => X d (Fin.natAdd n i)
+     map_add' := by intros; rfl
+     map_smul' := by intros; rfl}).toContinuousLinearMap
+
+/-- Actual compactly supported smooth tensor test on the combined
+configuration, with no restriction on cross-component collisions. -/
+noncomputable def phaseProductTest (f : FullTests (PhaseConfig n D)) (g : FullTests (PhaseConfig m D)) :
+    FullTests (PhaseConfig (n+m) D) where
+  toFun := fun X => f (phaseLeft n m D X)*g (phaseRight n m D X)
+  contDiff' := (f.contDiff.comp (phaseLeft n m D).contDiff).mul
+    (g.contDiff.comp (phaseRight n m D).contDiff)
+  hasCompactSupport' := by
+    obtain ⟨L,hL,hf⟩ := phase_compact_vertex_bound _ f.hasCompactSupport
+    obtain ⟨M,hM,hg⟩ := phase_compact_vertex_bound _ g.hasCompactSupport
+    apply HasCompactSupport.of_support_subset_isCompact (isCompact_closedBall 0 (max L M))
+    intro X hX
+    change f (phaseLeft n m D X)*g (phaseRight n m D X) ≠ 0 at hX
+    have hf0 := left_ne_zero_of_mul hX
+    have hg0 := right_ne_zero_of_mul hX
+    have hfv := hf _ (subset_tsupport _ hf0)
+    have hgv := hg _ (subset_tsupport _ hg0)
+    rw [Metric.mem_closedBall,dist_zero_right]
+    apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
+    intro d
+    apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
+    intro i
+    refine Fin.addCases (fun i => ?_) (fun j => ?_) i
+    · exact (norm_le_pi_norm (vertexCoordinates (phaseLeft n m D X) i) d).trans
+        ((hfv i).trans (le_max_left _ _))
+    · exact (norm_le_pi_norm (vertexCoordinates (phaseRight n m D X) j) d).trans
+        ((hgv j).trans (le_max_right _ _))
+  tsupport_subset' := subset_univ _
+
+noncomputable def phaseProductBilinear (n m D : ℕ) :
+    FullTests (PhaseConfig n D) →ₗ[ℝ] FullTests (PhaseConfig m D) →ₗ[ℝ] FullTests (PhaseConfig (n+m) D) where
+  toFun f :=
+    { toFun := fun g => phaseProductTest f g
+      map_add' := by
+        intro g h
+        ext x
+        change f (phaseLeft n m D x)*(g (phaseRight n m D x)+h (phaseRight n m D x)) = _
+        rw [mul_add]
+        rfl
+      map_smul' := by
+        intro c g
+        ext x
+        change f (phaseLeft n m D x)*(c*g (phaseRight n m D x)) = c*(f (phaseLeft n m D x)*g (phaseRight n m D x))
+        ring }
+  map_add' f h := by
+    ext g x
+    change (f (phaseLeft n m D x)+h (phaseLeft n m D x))*g (phaseRight n m D x) = _
+    rw [add_mul]
+    rfl
+  map_smul' c f := by
+    ext g x
+    change (c*f (phaseLeft n m D x))*g (phaseRight n m D x) = c*(f (phaseLeft n m D x)*g (phaseRight n m D x))
+    ring
+
+noncomputable def combinedFactorizationDefect (T : FullDists (PhaseConfig n D)) (U : FullDists (PhaseConfig m D))
+    (V : FullDists (PhaseConfig (n+m) D)) :
+    FullTests (PhaseConfig n D) →ₗ[ℝ] FullTests (PhaseConfig m D) →ₗ[ℝ] ℝ where
+  toFun f := V.toLinearMap.comp (phaseProductBilinear n m D f) - T f • U.toLinearMap
+  map_add' f g := by
+    ext h
+    change V ((phaseProductBilinear n m D (f+g)) h)-T (f+g)*U h =
+      (V ((phaseProductBilinear n m D f) h)-T f*U h)+(V ((phaseProductBilinear n m D g) h)-T g*U h)
+    simp only [map_add,LinearMap.add_apply]
+    ring
+  map_smul' c f := by
+    ext h
+    change V ((phaseProductBilinear n m D (c • f)) h)-T (c • f)*U h =
+      c*(V ((phaseProductBilinear n m D f) h)-T f*U h)
+    simp only [map_smul,LinearMap.smul_apply,smul_eq_mul]
+    ring
+
+end PalomarStatementConstructors
+
+
 section V12Sharp
 open Set Filter TopologicalSpace Function
 open scoped ContDiff Distributions Topology
@@ -2273,9 +2373,6 @@ open Set Filter MeasureTheory TopologicalSpace Function WithSeminorms
 open scoped ContDiff Distributions Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-abbrev FullTests (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
-  TestFunction (⊤ : Opens E) ℝ ⊤
-
 noncomputable def divisionCutoff : ℝ → ℝ := coordinateBump 1 (by norm_num)
 
 theorem division_cutoff_smooth : ContDiff ℝ ∞ divisionCutoff := by
@@ -2940,9 +3037,6 @@ def smoothMultiplierMonoid (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E
 
 abbrev SmoothMultiplier (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   ↥(smoothMultiplierMonoid E)
-
-abbrev FullDists (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
-  FullTests E →L[ℝ] ℝ
 
 theorem smooth_multiplier_smooth (g : SmoothMultiplier E) : ContDiff ℝ ∞ g.val := by
   have h := g.property
@@ -4916,51 +5010,10 @@ theorem phase_config_split_preserves_volume (n m D : ℕ) :
     (volume_preserving_arrowCongr' (Equiv.refl (Fin D)) (phaseRowSplit n m)
       (phase_row_split_preserves_volume n m))
 
-noncomputable def phaseLeft (n m D : ℕ) : PhaseConfig (n+m) D →L[ℝ] PhaseConfig n D :=
-  (show PhaseConfig (n+m) D →ₗ[ℝ] PhaseConfig n D from
-    {toFun := fun X d i => X d (Fin.castAdd m i)
-     map_add' := by intros; rfl
-     map_smul' := by intros; rfl}).toContinuousLinearMap
-
-noncomputable def phaseRight (n m D : ℕ) : PhaseConfig (n+m) D →L[ℝ] PhaseConfig m D :=
-  (show PhaseConfig (n+m) D →ₗ[ℝ] PhaseConfig m D from
-    {toFun := fun X d i => X d (Fin.natAdd n i)
-     map_add' := by intros; rfl
-     map_smul' := by intros; rfl}).toContinuousLinearMap
-
 theorem phase_split_eq_projections (X : PhaseConfig (n+m) D) :
     phaseConfigSplit n m D X=(phaseLeft n m D X,phaseRight n m D X) := by
   rw [phase_config_split_apply]
   rfl
-
-/-- Actual compactly supported smooth tensor test on the combined
-configuration, with no restriction on cross-component collisions. -/
-noncomputable def phaseProductTest (f : FullTests (PhaseConfig n D)) (g : FullTests (PhaseConfig m D)) :
-    FullTests (PhaseConfig (n+m) D) where
-  toFun := fun X => f (phaseLeft n m D X)*g (phaseRight n m D X)
-  contDiff' := (f.contDiff.comp (phaseLeft n m D).contDiff).mul
-    (g.contDiff.comp (phaseRight n m D).contDiff)
-  hasCompactSupport' := by
-    obtain ⟨L,hL,hf⟩ := phase_compact_vertex_bound _ f.hasCompactSupport
-    obtain ⟨M,hM,hg⟩ := phase_compact_vertex_bound _ g.hasCompactSupport
-    apply HasCompactSupport.of_support_subset_isCompact (isCompact_closedBall 0 (max L M))
-    intro X hX
-    change f (phaseLeft n m D X)*g (phaseRight n m D X) ≠ 0 at hX
-    have hf0 := left_ne_zero_of_mul hX
-    have hg0 := right_ne_zero_of_mul hX
-    have hfv := hf _ (subset_tsupport _ hf0)
-    have hgv := hg _ (subset_tsupport _ hg0)
-    rw [Metric.mem_closedBall,dist_zero_right]
-    apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
-    intro d
-    apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
-    intro i
-    refine Fin.addCases (fun i => ?_) (fun j => ?_) i
-    · exact (norm_le_pi_norm (vertexCoordinates (phaseLeft n m D X) i) d).trans
-        ((hfv i).trans (le_max_left _ _))
-    · exact (norm_le_pi_norm (vertexCoordinates (phaseRight n m D X) j) d).trans
-        ((hgv j).trans (le_max_right _ _))
-  tsupport_subset' := subset_univ _
 
 theorem phase_product_test_apply (f : FullTests (PhaseConfig n D)) (g : FullTests (PhaseConfig m D))
     (X : PhaseConfig (n+m) D) :
@@ -5435,48 +5488,6 @@ theorem positive_block_jet_map_zero_iff (gain : Finset (Fin n) → ℕ) (k : ℕ
   · intro h
     funext B X j
     exact h B.val B.property X.val X.property (j:ℕ) (Nat.le_of_lt_succ j.isLt)
-
-noncomputable def phaseProductBilinear (n m D : ℕ) :
-    FullTests (PhaseConfig n D) →ₗ[ℝ] FullTests (PhaseConfig m D) →ₗ[ℝ] FullTests (PhaseConfig (n+m) D) where
-  toFun f :=
-    { toFun := fun g => phaseProductTest f g
-      map_add' := by
-        intro g h
-        ext x
-        change f (phaseLeft n m D x)*(g (phaseRight n m D x)+h (phaseRight n m D x)) = _
-        rw [mul_add]
-        rfl
-      map_smul' := by
-        intro c g
-        ext x
-        change f (phaseLeft n m D x)*(c*g (phaseRight n m D x)) = c*(f (phaseLeft n m D x)*g (phaseRight n m D x))
-        ring }
-  map_add' f h := by
-    ext g x
-    change (f (phaseLeft n m D x)+h (phaseLeft n m D x))*g (phaseRight n m D x) = _
-    rw [add_mul]
-    rfl
-  map_smul' c f := by
-    ext g x
-    change (c*f (phaseLeft n m D x))*g (phaseRight n m D x) = c*(f (phaseLeft n m D x)*g (phaseRight n m D x))
-    ring
-
-noncomputable def combinedFactorizationDefect (T : FullDists (PhaseConfig n D)) (U : FullDists (PhaseConfig m D))
-    (V : FullDists (PhaseConfig (n+m) D)) :
-    FullTests (PhaseConfig n D) →ₗ[ℝ] FullTests (PhaseConfig m D) →ₗ[ℝ] ℝ where
-  toFun f := V.toLinearMap.comp (phaseProductBilinear n m D f) - T f • U.toLinearMap
-  map_add' f g := by
-    ext h
-    change V ((phaseProductBilinear n m D (f+g)) h)-T (f+g)*U h =
-      (V ((phaseProductBilinear n m D f) h)-T f*U h)+(V ((phaseProductBilinear n m D g) h)-T g*U h)
-    simp only [map_add,LinearMap.add_apply]
-    ring
-  map_smul' c f := by
-    ext h
-    change V ((phaseProductBilinear n m D (c • f)) h)-T (c • f)*U h =
-      c*(V ((phaseProductBilinear n m D f) h)-T f*U h)
-    simp only [map_smul,LinearMap.smul_apply,smul_eq_mul]
-    ring
 
 theorem combined_factorization_defect_apply (T : FullDists (PhaseConfig n D))
     (U : FullDists (PhaseConfig m D)) (V : FullDists (PhaseConfig (n+m) D))

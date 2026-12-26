@@ -5,7 +5,8 @@ root = Path(__file__).resolve().parent.parent
 spec = json.loads((root / 'comparator.json').read_text())
 allowed = set(spec["permitted_axioms"])
 log = Path(sys.argv[1]).read_text()
-targets = spec["theorem_names"] + spec.get("definition_names", [])
+provenance = json.loads((root / "SOURCE_PROVENANCE.json").read_text())
+targets = list(dict.fromkeys(spec["theorem_names"] + provenance["selected_definition_names"]))
 for name in targets:
     m = re.search(r"'"+re.escape(name)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log,re.S)
     if not m:
