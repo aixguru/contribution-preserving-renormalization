@@ -8087,7 +8087,7 @@ theorem pe_actual_all_three_relative_cancellation (edges : Finset ι)
     hq hq1 hq' hq'1 hn hL hA hA' hAb hAb' hNL T U hT hU f hb).2
   have h : p+e=0 := by
     change (T f-U f) + -(∫ X,peGraphResponse edges src dst mass dirs (q^n) (q'^n) L A A' f X)=0
-    exact add_eq_zero_iff_eq_neg.mpr (by simpa only [neg_neg] using hcut)
+    exact add_eq_zero_iff_eq_neg.mpr (by rw [neg_neg]; exact hcut)
   exact ⟨h,(pe_normalized_cancellation_iff p e).mpr h,pe_reconstruct p e,
     fun k => pe_three_route_end_residuals (p,e) h k,
     fun hg => pe_orbit_actual_equilibrium_phase (p,e) h hg⟩
