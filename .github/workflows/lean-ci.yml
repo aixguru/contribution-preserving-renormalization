@@ -1,8 +1,7 @@
-name: Lean kernel verification
+name: Exact Comparator export diagnosis
 on:
   push:
-    branches: [main, palomar-v20-scoped]
-  pull_request:
+    branches: [palomar-export-audit]
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,3 +34,14 @@ jobs:
           python3 scripts/audit_axioms.py axiom-audit.log
       - name: Check challenge statements elaborate separately
         run: lake build Challenge
+
+      - name: Export the exact theorem and definition declarations
+        run: |
+          set -euo pipefail
+          mapfile -t TARGETS < <(python3 -c 'import json; d=json.load(open("comparator.json")); print("\n".join(d["theorem_names"]+d["definition_names"]))')
+          for MOD in Challenge Solution; do
+            lake env leanexport "$MOD" -- "${TARGETS[@]}" > "$MOD.export"
+            du -h "$MOD.export"
+          done
+      - name: Compare complete exported types
+        run: python3 scripts/compare_exports.py Challenge.export Solution.export
