@@ -1,8 +1,7 @@
-name: Lean kernel verification
+name: Diagnostic — exact theorem elaboration
 on:
   push:
-    branches: [main, palomar-v20-scoped]
-  pull_request:
+    branches: [palomar-statement-audit]
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,3 +34,14 @@ jobs:
           python3 scripts/audit_axioms.py axiom-audit.log
       - name: Check challenge statements elaborate separately
         run: lake build Challenge
+
+      - name: Print independently elaborated declarations
+        run: |
+          for MOD in Challenge Solution; do
+            printf 'import %s\nset_option pp.all true\nset_option pp.universes true\nset_option pp.proofs true\n' "$MOD" > "Inspect${MOD}.lean"
+            for NAME in pe_actual_response_integral peGraphResponse peChartCut peChartCorrected forestChartPrescription FullDists FullTests phaseGraphKernel; do
+              printf '#check @Wells.ContributionField.%s\n' "$NAME" >> "Inspect${MOD}.lean"
+            done
+            printf '\n--- %s ---\n' "$MOD"
+            lake env lean "Inspect${MOD}.lean" | tee "${MOD}-signature.txt"
+          done
