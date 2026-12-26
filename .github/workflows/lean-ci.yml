@@ -44,4 +44,7 @@ jobs:
             du -h "$MOD.export"
           done
       - name: Run exact pinned Comparator statement and dependency check
-        run: lake env lean --run scripts/CheckExports.lean
+        run: |
+          command -v bwrap || (sudo apt-get update -qq && sudo apt-get install -y bubblewrap)
+          set -o pipefail
+          lake comparator --challenge-from-export Challenge.export --solution-from-export Solution.export --json | tee comparator-report.json
