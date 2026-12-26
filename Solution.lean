@@ -2,7 +2,7 @@ module
 
 public import FieldCore
 
-public section
+@[expose] public section
 
 namespace Wells.ContributionField
 

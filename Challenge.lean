@@ -23,7 +23,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.LocallyConvex.HahnBanach
-public section
+@[expose] public section
 namespace Wells.ContributionField
 open scoped BigOperators
 open Set TopologicalSpace

@@ -34,7 +34,7 @@ finite graph incidence, and actual conditional distribution extension and
 gluing on Mathlib test-function spaces. The full field-theoretic graphwise
 seminorm and scaling estimates are not yet proved. -/
 
-public section
+@[expose] public section
 
 namespace Wells.ContributionField
 
