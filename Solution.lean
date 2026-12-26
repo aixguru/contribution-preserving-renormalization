@@ -891,7 +891,12 @@ private theorem bridge_peChartCorrected : @peChartCorrected = @Internal.peChartC
   | with_unfolding_all rfl
   |
     funext n D r L A g f X
-    simp only [peChartCorrected, Internal.peChartCorrected, bridge_phasePhysicalChart, bridge_forestCorrectedTest]
+    unfold peChartCorrected Internal.peChartCorrected
+    by_cases h : ∃ a : PhaseCode n, X ∈ phasePhysicalChart r L a.1 a.2
+    · have h' : ∃ a : Internal.PhaseCode n, X ∈ Internal.phasePhysicalChart r L a.1 a.2 := by exact h
+      simp only [dif_pos h, dif_pos h', bridge_forestCorrectedTest] <;> rfl
+    · have h' : ¬ ∃ a : Internal.PhaseCode n, X ∈ Internal.phasePhysicalChart r L a.1 a.2 := by exact h
+      simp only [dif_neg h, dif_neg h'] <;> rfl
 
 noncomputable def peChartCut (r L A : ℝ) (g : Finset (Fin n) → ℕ)
     (f : PhaseConfig n D → ℝ) (X : PhaseConfig n D) : ℝ := by
@@ -905,7 +910,12 @@ private theorem bridge_peChartCut : @peChartCut = @Internal.peChartCut := by
   | with_unfolding_all rfl
   |
     funext n D r L A g f X
-    simp only [peChartCut, Internal.peChartCut, bridge_phasePhysicalChart, bridge_peChartCorrected]
+    unfold peChartCut Internal.peChartCut
+    by_cases h : ∃ a : PhaseCode n, X ∈ phasePhysicalChart r L a.1 a.2
+    · have h' : ∃ a : Internal.PhaseCode n, X ∈ Internal.phasePhysicalChart r L a.1 a.2 := by exact h
+      simp only [if_pos h, if_pos h', bridge_peChartCorrected] <;> rfl
+    · have h' : ¬ ∃ a : Internal.PhaseCode n, X ∈ Internal.phasePhysicalChart r L a.1 a.2 := by exact h
+      simp only [if_neg h, if_neg h'] <;> rfl
 
 noncomputable def peGraphResponse (edges : Finset ι)
     (src dst : ι → Fin n) (mass : ι → ℝ) (dirs : ι → List (EuclideanSpace ℝ (Fin D)))
