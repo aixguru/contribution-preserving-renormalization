@@ -499,7 +499,7 @@ theorem pe_actual_response_integral (edges : Finset ι)
     (f : FullTests (PhaseConfig n D))
     (hb : ∀ X ∈ tsupport f,∀ i,‖vertexCoordinates X i‖ ≤ L) :
     Integrable (peGraphResponse edges src dst mass dirs (q^n) (q'^n) L A A' f) ∧
-    T f - U f =
+    T.toLinearMap.toFun f - U.toLinearMap.toFun f =
       ∫ X,peGraphResponse edges src dst mass dirs (q^n) (q'^n) L A A' f X := by
   sorry
 end V20Field
