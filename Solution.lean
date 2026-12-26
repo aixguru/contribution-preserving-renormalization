@@ -213,7 +213,9 @@ private theorem bridge_phaseGraphKernel : @phaseGraphKernel = @Internal.phaseGra
   first
   | rfl
   | with_unfolding_all rfl
-  | simp only [phaseGraphKernel, Internal.phaseGraphKernel, bridge_spatialHeatKernel, bridge_mixedDerivative, bridge_phaseEuclideanDisplacement]
+  |
+    funext n D ι edges src dst mass dirs X
+    simp only [phaseGraphKernel, Internal.phaseGraphKernel, bridge_spatialHeatKernel, bridge_mixedDerivative, bridge_phaseEuclideanDisplacement]
 
 end ChartIntegration
 section ComponentPowerCounting
@@ -408,7 +410,7 @@ private theorem bridge_rectPartialN : @rectPartialN = @Internal.rectPartialN := 
   | with_unfolding_all rfl
   | simp only [rectPartialN, Internal.rectPartialN, bridge_rectPartial]
   |
-    funext I instF instD i k
+    funext I instD i k
     induction k with
     | zero => rfl
     | succ k ih =>
@@ -423,7 +425,9 @@ private theorem bridge_rectJet : @rectJet = @Internal.rectJet := by
   first
   | rfl
   | with_unfolding_all rfl
-  | simp only [rectJet, Internal.rectJet, bridge_rectPartialN]
+  |
+    funext I instD i w f x
+    simp only [rectJet, Internal.rectJet, bridge_rectPartialN]
 
 noncomputable def rectRemainder (i : I) (w : ℕ) (f : (I → ℝ) → ℝ) (x : I → ℝ) : ℝ :=
   f x - rectJet i w f x
@@ -432,7 +436,9 @@ private theorem bridge_rectRemainder : @rectRemainder = @Internal.rectRemainder 
   first
   | rfl
   | with_unfolding_all rfl
-  | simp only [rectRemainder, Internal.rectRemainder, bridge_rectJet]
+  |
+    funext I instD i w f x
+    simp only [rectRemainder, Internal.rectRemainder, bridge_rectJet]
 
 noncomputable def rectForestRemainder : List (I × ℕ) → ((I → ℝ) → ℝ) → (I → ℝ) → ℝ
   | [], f => f
@@ -444,7 +450,7 @@ private theorem bridge_rectForestRemainder : @rectForestRemainder = @Internal.re
   | with_unfolding_all rfl
   | simp only [rectForestRemainder, Internal.rectForestRemainder, bridge_rectRemainder]
   |
-    funext I instF instD s
+    funext I instD s
     induction s with
     | nil => rfl
     | cons v s ih =>
@@ -504,7 +510,9 @@ private theorem bridge_forestCorrectedTest : @forestCorrectedTest = @Internal.fo
   first
   | rfl
   | with_unfolding_all rfl
-  | simp only [forestCorrectedTest, Internal.forestCorrectedTest, bridge_persistentForest, bridge_rectForestRemainder, bridge_physicalForestStages, bridge_forestPullback, bridge_forestParameterPoint]
+  |
+    funext n D p b r A g f X
+    simp only [forestCorrectedTest, Internal.forestCorrectedTest, bridge_persistentForest, bridge_rectForestRemainder, bridge_physicalForestStages, bridge_forestPullback, bridge_forestParameterPoint]
 
 end PhysicalForestTaylor
 open scoped ContDiff
@@ -549,7 +557,9 @@ private theorem bridge_correctedChartIntegral : @correctedChartIntegral = @Inter
   first
   | rfl
   | with_unfolding_all rfl
-  | simp only [correctedChartIntegral, Internal.correctedChartIntegral, bridge_phasePhysicalChart, bridge_phaseGraphKernel, bridge_componentRequiredGain, bridge_forestCorrectedTest]
+  |
+    funext n D ι edges src dst mass dirs r L A f a
+    simp only [correctedChartIntegral, Internal.correctedChartIntegral, bridge_phasePhysicalChart, bridge_phaseGraphKernel, bridge_componentRequiredGain, bridge_forestCorrectedTest]
 
 end V8Chart
 section V8Local
@@ -593,7 +603,9 @@ private theorem bridge_forestChartPrescription : @forestChartPrescription = @Int
   first
   | rfl
   | with_unfolding_all rfl
-  | simp only [forestChartPrescription, Internal.forestChartPrescription, bridge_vertexCoordinates, bridge_correctedChartIntegral]
+  |
+    funext n D ι Ω edges src dst mass dirs q T
+    simp only [forestChartPrescription, Internal.forestChartPrescription, bridge_vertexCoordinates, bridge_correctedChartIntegral]
 
 end V10Counterterms
 section V14TestDivision
@@ -877,7 +889,9 @@ private theorem bridge_peChartCorrected : @peChartCorrected = @Internal.peChartC
   first
   | rfl
   | with_unfolding_all rfl
-  | simp only [peChartCorrected, Internal.peChartCorrected, bridge_phasePhysicalChart, bridge_forestCorrectedTest]
+  |
+    funext n D r L A g f X
+    simp only [peChartCorrected, Internal.peChartCorrected, bridge_phasePhysicalChart, bridge_forestCorrectedTest]
 
 noncomputable def peChartCut (r L A : ℝ) (g : Finset (Fin n) → ℕ)
     (f : PhaseConfig n D → ℝ) (X : PhaseConfig n D) : ℝ := by
@@ -889,7 +903,9 @@ private theorem bridge_peChartCut : @peChartCut = @Internal.peChartCut := by
   first
   | rfl
   | with_unfolding_all rfl
-  | simp only [peChartCut, Internal.peChartCut, bridge_phasePhysicalChart, bridge_peChartCorrected]
+  |
+    funext n D r L A g f X
+    simp only [peChartCut, Internal.peChartCut, bridge_phasePhysicalChart, bridge_peChartCorrected]
 
 noncomputable def peGraphResponse (edges : Finset ι)
     (src dst : ι → Fin n) (mass : ι → ℝ) (dirs : ι → List (EuclideanSpace ℝ (Fin D)))
@@ -902,7 +918,9 @@ private theorem bridge_peGraphResponse : @peGraphResponse = @Internal.peGraphRes
   first
   | rfl
   | with_unfolding_all rfl
-  | simp only [peGraphResponse, Internal.peGraphResponse, bridge_phaseGraphKernel, bridge_componentRequiredGain, bridge_peChartCut]
+  |
+    funext n D ι edges src dst mass dirs r r' L A A' f X
+    simp only [peGraphResponse, Internal.peGraphResponse, bridge_phaseGraphKernel, bridge_componentRequiredGain, bridge_peChartCut]
 
 theorem pe_actual_response_integral (edges : Finset ι)
     (src dst : ι → Fin n) (mass : ι → ℝ) (dirs : ι → List (EuclideanSpace ℝ (Fin D)))
