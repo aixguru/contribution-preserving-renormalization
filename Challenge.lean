@@ -264,6 +264,21 @@ theorem forest_renormalized_bounded_ball {ι : Type*}
       (∀ f : 𝓓(⟨Metric.ball (0 : PhaseConfig n D) L, Metric.isOpen_ball⟩, ℝ), tsupport f ⊆ phaseRegularLocus n D →
         T f = ∫ X, phaseGraphKernel edges src dst mass dirs X * f X) := by
   sorry
+/-- Expose the absolute summability already proved in V20 and certify the
+    chart sum with HasSum, for the same bounded-ball distribution. -/
+theorem forest_renormalized_bounded_ball_hasSum {ι : Type*}
+    (edges : Finset ι) (src dst : ι → Fin n) (mass : ι → ℝ)
+    (dirs : ι → List (EuclideanSpace ℝ (Fin D)))
+    (q L A : ℝ) (hq : 0 < q) (hq1 : q < 1) (hn : 0 < n) (hL : 0 < L)
+    (hA : 0 < A) (hAb : max L ((n:ℝ)/(q^n)) ≤ A)
+    (hNL : ∀ e ∈ edges, src e ≠ dst e) :
+    ∃ T : 𝓓'(⟨Metric.ball (0 : PhaseConfig n D) L, Metric.isOpen_ball⟩, ℝ),
+      (∀ f : 𝓓(⟨Metric.ball (0 : PhaseConfig n D) L, Metric.isOpen_ball⟩, ℝ),
+        Summable (fun a => ‖correctedChartIntegral edges src dst mass dirs (q^n) L A f a‖) ∧
+        HasSum (fun a => correctedChartIntegral edges src dst mass dirs (q^n) L A f a) (T f)) ∧
+      (∀ f : 𝓓(⟨Metric.ball (0 : PhaseConfig n D) L, Metric.isOpen_ball⟩, ℝ), tsupport f ⊆ phaseRegularLocus n D →
+        T f = ∫ X, phaseGraphKernel edges src dst mass dirs X * f X) := by
+  sorry
 end V8Local
 section V9Global
 open Set MeasureTheory TopologicalSpace

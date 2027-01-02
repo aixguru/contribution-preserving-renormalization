@@ -53,7 +53,7 @@ sources:
   note: Prior graph and algebraic bookkeeping.
 related_formalizations: []
 status:
-  scope: Four principal results and two definitional helper lemmas are selected. Full V20 proof bodies retained.
+  scope: Four principal results, one explicit convergence companion, and two definitional helper lemmas are selected. Full V20 proof bodies retained.
     The hypotheses in the Lean declarations include the concrete scalar graph construction, admissible ratios, cutoff
     and support conditions as applicable. No full interacting-field or general causal result.
   sorry_count: 0
@@ -82,44 +82,48 @@ automation:
 fidelity:
   divergences: Only the exact selected graphwise statements are advertised; no absolute scheme equality, separate
     finiteness of divergent terms, interacting-subgraph factorization or nonperturbative field existence is claimed.
-    The negative result is about this specific threshold chart prescription. V21–V25 are not included.
+    The negative result is about this specific threshold chart prescription. The selected scalar chart and response do not return a branch or monomial ledger; separate V20 branch and monomial identities are retained and documented, and no independent stage order is claimed. V21–V25 are not included.
 review:
   status: agent-reviewed
   reviewers:
   - OpenAI ChatGPT
-  notes: Archived V20 Lean CI and transitive axiom audit passed for 834 declarations. Repackaged module and Challenge
-    layout requires a fresh exact-commit build and Comparator review. No human peer review or priority determination.
+  notes: Archived V20 Lean CI and transitive axiom audit passed for 834 declarations. The six original Solution declarations passed exact-commit Lean CI (51911722792), Palomar preflight (51911723235), and mechanical verification (51949411949) at 46acb97ef5fe95a899b7ba6365f9e90106c6b51f. The archived V20 audit and pre-submission agent review are earlier checks. The review revision exposes the existing summability proof through a HasSum statement; revision-specific CI and Comparator apply. No human peer review or priority determination.
 alignment:
   namespace: Wells.ContributionField
   statements:
   - source: Supporting parent-coordinate bijection
     lean: Wells.ContributionField.phase_coordinate_bijective
-    module: FieldCore
+    module: Solution
     status: other
-    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+    note: Existing V20 theorem, selected unchanged; exact-commit mechanical check passed at 46acb97ef5fe95a899b7ba6365f9e90106c6b51f (Palomar run 51949411949).
   - source: Bounded-region extension (README Result 1)
     lean: Wells.ContributionField.forest_renormalized_bounded_ball
-    module: FieldCore
+    module: Solution
     status: other
-    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+    note: Existing V20 theorem, selected unchanged; exact-commit mechanical check passed at 46acb97ef5fe95a899b7ba6365f9e90106c6b51f (Palomar run 51949411949).
+  - source: Absolute summability and HasSum to the bounded-region distribution (README Result 1)
+    lean: Wells.ContributionField.forest_renormalized_bounded_ball_hasSum
+    module: Solution
+    status: other
+    note: Exposes the existing V20 absolute summability argument as a companion to the unchanged original bounded-region theorem; revision-specific CI and Comparator report apply.
   - source: Supporting uniform bound for compact product tests
     lean: Wells.ContributionField.phase_compact_vertex_bound
-    module: FieldCore
+    module: Solution
     status: other
-    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+    note: Existing V20 theorem, selected unchanged; exact-commit mechanical check passed at 46acb97ef5fe95a899b7ba6365f9e90106c6b51f (Palomar run 51949411949).
   - source: Concrete obstruction (README Result 2)
     lean: Wells.ContributionField.spectator_counterexample_exists
     module: Solution
     status: other
-    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+    note: Existing V20 theorem, selected unchanged; exact-commit mechanical check passed at 46acb97ef5fe95a899b7ba6365f9e90106c6b51f (Palomar run 51949411949).
   - source: Lossless finite ledger (README Result 4)
     lean: Wells.ContributionField.pe_ledger_reconstruct
     module: Solution
     status: other
-    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+    note: Existing V20 theorem, selected unchanged; exact-commit mechanical check passed at 46acb97ef5fe95a899b7ba6365f9e90106c6b51f (Palomar run 51949411949).
   - source: Relative correction (README Result 3)
     lean: Wells.ContributionField.pe_actual_response_integral
     module: Solution
     status: other
-    note: Existing V20 theorem, selected unchanged; repackaged build pending.
+    note: Existing V20 theorem, selected unchanged; exact-commit mechanical check passed at 46acb97ef5fe95a899b7ba6365f9e90106c6b51f (Palomar run 51949411949).
 acknowledgements: Thanks to Lean and Mathlib contributors. ChatGPT assisted with mathematical exposition and formalization.

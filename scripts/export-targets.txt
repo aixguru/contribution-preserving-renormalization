@@ -4,6 +4,7 @@ Quot.lift
 Quot.ind
 Wells.ContributionField.phase_coordinate_bijective
 Wells.ContributionField.forest_renormalized_bounded_ball
+Wells.ContributionField.forest_renormalized_bounded_ball_hasSum
 Wells.ContributionField.phase_compact_vertex_bound
 Wells.ContributionField.spectator_counterexample_exists
 Wells.ContributionField.pe_ledger_reconstruct

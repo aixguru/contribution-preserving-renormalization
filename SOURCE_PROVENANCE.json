@@ -8,6 +8,7 @@
   "selected_theorem_names": [
     "Wells.ContributionField.phase_coordinate_bijective",
     "Wells.ContributionField.forest_renormalized_bounded_ball",
+    "Wells.ContributionField.forest_renormalized_bounded_ball_hasSum",
     "Wells.ContributionField.phase_compact_vertex_bound",
     "Wells.ContributionField.spectator_counterexample_exists",
     "Wells.ContributionField.pe_ledger_reconstruct",
@@ -20,11 +21,19 @@
     "Wells.ContributionField.peGraphResponse",
     "Wells.ContributionField.peLedgerShare"
   ],
-  "fresh_build_status": "passed on source-identical candidate commit",
-  "comparator_status": "native statement/dependency comparison and axiom check passed; exported kernel sandbox failed to start due GitHub runner loopback permission",
+  "fresh_build_status": "Original public release exact-commit Lean CI passed; review revision requires exact-commit checks",
+  "comparator_status": "Original six declarations passed Palomar mechanical verification; revision adds convergence companion",
   "license_status": "Author selected Creative Commons NonCommercial; CC-BY-NC-4.0",
   "source_relocation": "All original V20 declarations retained in the Internal namespace, with the previously documented explicit projection for the relative response; public Solution independently reproduces the Challenge declarations and applies the original proofs. Fifty-six private bridge equalities certify equivalence of the independently presented definitions; no mathematical claim is changed.",
   "verification_candidate_commit": "677bc7e3c87f1e0d81314103f94533cef6afecde",
   "verification_candidate_run_id": 51911275472,
-  "official_palomar_preflight_status": "pending on release"
+  "official_palomar_preflight_status": "Original public release passed; revision subject to fresh preflight",
+  "original_public_release_verification": {
+    "commit": "46acb97ef5fe95a899b7ba6365f9e90106c6b51f",
+    "lean_ci_run": 51911722792,
+    "preflight_run": 51911723235,
+    "palomar_mechanical_run": 51949411949,
+    "result": "success"
+  },
+  "review_revision": "No original declaration removed or modified. Explicit HasSum companion exposes the existing Internal.forest_renormalized_distribution absolute summability proof. Separate V20 branch and monomial ledger results are attributed as such."
 }
